@@ -21,8 +21,6 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "lint": "eslint",
-    "ionic:build": "npm run build",
-    "ionic:serve": "npm run dev -- --open",
     "clean": "rm -rf dist",
     "db:verify-template": "node -e \"const fs = require('fs'); const path = require('path'); const dbPath = path.join('node_modules', 'zonse247-pos-api', 'dist', 'databases', 'template.db'); if (fs.existsSync(dbPath)) { console.log('✓ Template database found:', dbPath); const stats = fs.statSync(dbPath); console.log('  Size:', stats.size, 'bytes'); } else { console.error('✗ Template database not found'); process.exit(1); }\"",
     "db:status": "node -e \"const Database = require('better-sqlite3'); const path = require('path'); const dbPath = path.join('node_modules', 'zonse247-pos-api', 'dist', 'databases', 'template.db'); const db = new Database(dbPath, { readonly: true }); const meta = db.prepare('SELECT * FROM db_meta').all(); console.log('Database meta:', meta); db.close();\"",
@@ -37,12 +35,10 @@
   },
   "dependencies": {
     "@capacitor-mlkit/barcode-scanning": "^7.0.0",
-    "@capacitor/android": "7.3.0",
     "@capacitor/app": "7.0.1",
     "@capacitor/core": "7.3.0",
     "@capacitor/filesystem": "^7.1.8",
     "@capacitor/haptics": "7.0.1",
-    "@capacitor/ios": "7.3.0",
     "@capacitor/keyboard": "7.0.1",
     "@capacitor/share": "^7.0.4",
     "@capacitor/status-bar": "7.0.1",
@@ -111,7 +107,6 @@
     "zustand": "^5.0.5"
   },
   "devDependencies": {
-    "@capacitor/cli": "7.3.0",
     "@electron-forge/cli": "^7.8.1",
     "@electron-forge/maker-deb": "^7.8.1",
     "@electron-forge/maker-rpm": "^7.8.1",
