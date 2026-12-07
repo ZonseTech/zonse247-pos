@@ -5,9 +5,7 @@
   "version": "1.4.9",
   "description": "zonse247 POS by Zonse247 Devs",
   "main": ".vite/build/main.js",
-  "keywords": [
-    "https://us.cloudlogin.co/filemanager/#/www/vitalitymw.com/public/html"
-  ],
+  "keywords": [],
   "author": {
     "name": "Zonse247 Devs",
     "email": "zonse247@gmail.com"
