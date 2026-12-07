@@ -15,16 +15,6 @@ tasks:
   # Build Tasks
   # ===================
 
-  build:android:
-    desc: Build for Android (Capacitor)
-    cmds:
-      - task: env:setup
-        vars: { PLATFORM: android }
-      # - task: _build:web
-      - task: _sync:android
-      - task: env:restore
-    ignore_error: false
-
   build:web:
     desc: Build for Web deployment
     cmds:
@@ -97,15 +87,6 @@ tasks:
       - echo "[INFO] Building desktop app..."
       - npm run make
       - echo "[SUCCESS] Desktop build complete! Output in 'out' folder"
-
-  _sync:android:
-    desc: Sync with Capacitor for Android
-    internal: true
-    cmds:
-      - echo "[INFO] Syncing with Capacitor..."
-      - npx ionic cap sync android
-      - echo "[SUCCESS] Android sync complete!"
-      - 'echo "[INFO] To create APK/AAB, run: cd android && ./gradlew assembleRelease"'
 
   # ===================
   # Development Tasks
@@ -237,51 +218,3 @@ tasks:
       - npm run make:mac
       - task: env:restore
 
-  # ===================
-  # Ionic Tasks
-  # ===================
-
-  ionic:build:
-    desc: Build for Ionic
-    cmds:
-      - task: env:setup
-        vars: { PLATFORM: android }
-      - npm run ionic:build
-      - task: env:restore
-
-  ionic:serve:
-    desc: Serve Ionic app in browser
-    cmds:
-      - task: env:setup
-        vars: { PLATFORM: android }
-      - npm run ionic:serve
-      - task: env:restore
-
-  # ===================
-  # Android-specific Tasks
-  # ===================
-
-  android:apk:
-    desc: Build Android APK (release)
-    cmds:
-      - task: env:setup
-        vars: { PLATFORM: android }
-      - cd android && ./gradlew assembleRelease
-      - task: env:restore
-      - echo "[SUCCESS] APK built at android/app/build/outputs/apk/release/"
-
-  android:aab:
-    desc: Build Android App Bundle (release)
-    cmds:
-      - task: env:setup
-        vars: { PLATFORM: android }
-      - cd android && ./gradlew bundleRelease
-      - task: env:restore
-      - echo "[SUCCESS] AAB built at android/app/build/outputs/bundle/release/"
-
-  android:clean:
-    desc: Clean Android build
-    dir: android
-    cmds:
-      - ./gradlew clean
-      - echo "[SUCCESS] Android build cleaned"
